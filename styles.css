@@ -1,0 +1,166 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f6fb;
+  margin: 0;
+  padding: 20px;
+  color: #222;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+h1, h2 {
+  margin-top: 0;
+}
+
+.subtitle {
+  color: #666;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+form {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  align-items: center;
+}
+
+input, select, button {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+button {
+  background: #4caf50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #888;
+}
+
+button.delete {
+  background: #d9534f;
+}
+
+button.edit {
+  background: #337ab7;
+}
+
+button.small {
+  padding: 6px 8px;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+#cancelEdit {
+  display: none;
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.right {
+  min-width: 180px;
+  text-align: right;
+}
+
+.bar {
+  background: #eee;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #4caf50;
+}
+
+.badge {
+  display: inline-block;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.badge.danger {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.summary-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.summary-card {
+  background: #f7f9fc;
+  border: 1px solid #e4e8ee;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.summary-card h3 {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 6px;
+}
+
+.summary-card p {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 80px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.chart-label {
+  font-weight: bold;
+}
+
+.chart-amount {
+  text-align: right;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}

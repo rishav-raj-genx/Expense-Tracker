@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Expense Tracker</h1>
+    <p class="subtitle">Track expenses, manage categories, and stay inside your budget.</p>
+    <section class="card">
+      <h2>Categories</h2>
+      <form id="categoryForm">
+        <input type="text" id="categoryName" placeholder="Category name" required />
+        <input type="number" id="categoryBudget" placeholder="Budget limit" step="0.01" min="0" />
+        <button type="submit">Add Category</button>
+      </form>
+      <div id="categoryList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Add / Edit Expense</h2>
+      <form id="expenseForm">
+        <input type="hidden" id="expenseId" />
+        <input type="text" id="description" placeholder="Description" required />
+        <input type="number" id="amount" placeholder="Amount" step="0.01" required />
+        <input type="date" id="date" required />
+        <select id="category"></select>
+        <button type="submit">Save Expense</button>
+        <button type="button" id="cancelEdit" class="secondary">Cancel</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>All Expenses</h2>
+      <div id="expenseList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Monthly Summary</h2>
+      <div id="summary"></div>
+    </section>
+
+    <section class="card">
+      <h2>Visuals</h2>
+      <div id="chart"></div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
