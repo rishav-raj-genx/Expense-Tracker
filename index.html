@@ -3,51 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Expense Tracker</title>
+  <title>Expense Tracker with Charts</title>
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <div class="container">
-    <h1>Expense Tracker</h1>
-    <p class="subtitle">Track expenses, manage categories, and stay inside your budget.</p>
-    <section class="card">
-      <h2>Categories</h2>
-      <form id="categoryForm">
-        <input type="text" id="categoryName" placeholder="Category name" required />
-        <input type="number" id="categoryBudget" placeholder="Budget limit" step="0.01" min="0" />
-        <button type="submit">Add Category</button>
-      </form>
-      <div id="categoryList"></div>
-    </section>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Smart Finance Tracker</p>
+        <h1>Expense Tracker</h1>
+        <p class="hero-copy">
+          A beginner-friendly app with real charts, budgets, summaries, and
+          transaction management.
+        </p>
+      </div>
 
-    <section class="card">
-      <h2>Add / Edit Expense</h2>
-      <form id="expenseForm">
-        <input type="hidden" id="expenseId" />
-        <input type="text" id="description" placeholder="Description" required />
-        <input type="number" id="amount" placeholder="Amount" step="0.01" required />
-        <input type="date" id="date" required />
-        <select id="category"></select>
-        <button type="submit">Save Expense</button>
-        <button type="button" id="cancelEdit" class="secondary">Cancel</button>
-      </form>
-    </section>
+      <div class="hero-card">
+        <p class="hero-label">This Month</p>
+        <h2 id="heroTotal">$0.00</h2>
+        <span id="heroStatus" class="pill">No expenses yet</span>
+      </div>
+    </header>
 
-    <section class="card">
-      <h2>All Expenses</h2>
-      <div id="expenseList"></div>
-    </section>
+    <main class="grid">
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h3>Categories</h3>
+            <p>Create groups and assign budgets</p>
+          </div>
+        </div>
 
-    <section class="card">
-      <h2>Monthly Summary</h2>
-      <div id="summary"></div>
-    </section>
+        <form id="categoryForm" class="stack-form">
+          <input type="text" id="categoryName" placeholder="Category name" required />
+          <input type="number" id="categoryBudget" placeholder="Budget limit" step="0.01" min="0" />
+          <button type="submit">Add Category</button>
+        </form>
 
-    <section class="card">
-      <h2>Visuals</h2>
-      <div id="chart"></div>
-    </section>
+        <div id="categoryList" class="category-list"></div>
+      </section>
 
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h3>Add / Edit Expense</h3>
+            <p>Save or update a transaction</p>
+          </div>
+        </div>
+
+        <form id="expenseForm" class="stack-form">
+          <input type="hidden" id="expenseId" />
+          <input type="text" id="description" placeholder="Description" required />
+          <input type="number" id="amount" placeholder="Amount" step="0.01" min="0.01" required />
+          <input type="date" id="date" required />
+          <select id="category"></select>
+
+          <div class="form-actions">
+            <button type="submit">Save Expense</button>
+            <button type="button" id="cancelEdit" class="secondary-btn">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card expenses-section">
+        <div class="section-head">
+          <div>
+            <h3>All Expenses</h3>
+            <p>View, edit, or delete transactions</p>
+          </div>
+        </div>
+
+        <div class="expense-toolbar">
+          <input type="search" id="expenseSearch" placeholder="Search description..." />
+          <select id="expenseFilterCategory">
+            <option value="">All categories</option>
+          </select>
+        </div>
+
+        <div id="expenseList"></div>
+      </section>
+
+      <section class="card summary-card">
+        <div class="section-head">
+          <div>
+            <h3>Monthly Summary</h3>
+            <p>Overview of your current month</p>
+          </div>
+        </div>
+        <div id="summary" class="summary-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h3>Category Breakdown</h3>
+            <p>Real doughnut chart</p>
+          </div>
+        </div>
+        <canvas id="categoryChart"></canvas>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h3>Trend Over 6 Months</h3>
+            <p>Real bar chart</p>
+          </div>
+        </div>
+        <canvas id="trendChart"></canvas>
+      </section>
+    </main>
   </div>
 
   <script src="script.js"></script>
