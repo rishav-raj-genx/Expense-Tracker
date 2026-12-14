@@ -99,6 +99,7 @@ button {
 }
 
 .card {
+  min-width: 0;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 20px;
@@ -230,9 +231,15 @@ button:hover {
   margin-bottom: 12px;
 }
 
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-th { color: var(--muted); font-size: 0.9rem; }
+th { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
 
 .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .small-btn { padding: 7px 10px; font-size: 0.84rem; }

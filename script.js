@@ -48,13 +48,29 @@ function formatCurrency(value) {
   return "$" + Number(value).toFixed(2);
 }
 
+function parseLocalDate(dateStr) {
+  const parts = String(dateStr || "").split("-").map(Number);
+  if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+  return new Date(dateStr);
+}
+
+function getTodayInputValue() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 function getMonthExpenses() {
   const now = new Date();
   const year = now.getFullYear();
   const month = now.getMonth();
   return expenses.filter((exp) => {
-    const d = new Date(exp.date);
-    return d.getFullYear() === year && d.getMonth() === month;
+    const d = parseLocalDate(exp.date);
+    return !Number.isNaN(d.getTime()) && d.getFullYear() === year && d.getMonth() === month;
   });
 }
 
@@ -105,19 +121,45 @@ function renderCategories() {
 
     const card = document.createElement("div");
     card.className = "category-card";
-    card.innerHTML = `
-      <div class="category-top">
-        <div>
-          <strong>${cat.name}</strong>
-          <div class="category-meta">Budget: ${formatCurrency(cat.budget)} • Used: ${formatCurrency(used)}</div>
-        </div>
-        <span class="pill">${used > cat.budget && cat.budget > 0 ? "Over Budget" : "On Track"}</span>
-      </div>
-      <div class="progress"><span style="width:${percent}%"></span></div>
-      <div class="actions" style="margin-top:10px;">
-        <button class="ghost-btn danger delete-category" data-name="${cat.name}">Delete</button>
-      </div>
-    `;
+
+    const top = document.createElement("div");
+    top.className = "category-top";
+
+    const info = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = cat.name;
+    const meta = document.createElement("div");
+    meta.className = "category-meta";
+    meta.textContent = `Budget: ${formatCurrency(cat.budget)} • Used: ${formatCurrency(used)}`;
+    info.append(title, meta);
+
+    const status = document.createElement("span");
+    status.className = "pill";
+    status.textContent = used > cat.budget && cat.budget > 0 ? "Over Budget" : "On Track";
+    top.append(info, status);
+
+    const progress = document.createElement("div");
+    progress.className = "progress";
+    const bar = document.createElement("span");
+    bar.style.width = `${percent}%`;
+    progress.appendChild(bar);
+
+    card.append(top, progress);
+
+    if (cat.name !== "Uncategorized") {
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      actions.style.marginTop = "10px";
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "ghost-btn danger delete-category";
+      deleteBtn.dataset.name = cat.name;
+      deleteBtn.textContent = "Delete";
+      actions.appendChild(deleteBtn);
+      card.appendChild(actions);
+    }
+
     categoryList.appendChild(card);
   });
 }
@@ -154,6 +196,7 @@ function renderSummary() {
 }
 
 function renderCategoryChart() {
+  if (typeof Chart === "undefined") return;
   const monthExpenses = getMonthExpenses();
   const totals = {};
   monthExpenses.forEach((exp) => {
@@ -194,8 +237,8 @@ function getTrendData() {
 
     const total = expenses
       .filter((exp) => {
-        const date = new Date(exp.date);
-        return date.getFullYear() === year && date.getMonth() === month;
+        const date = parseLocalDate(exp.date);
+        return !Number.isNaN(date.getTime()) && date.getFullYear() === year && date.getMonth() === month;
       })
       .reduce((sum, exp) => sum + Number(exp.amount), 0);
 
@@ -207,6 +250,7 @@ function getTrendData() {
 }
 
 function renderTrendChart() {
+  if (typeof Chart === "undefined") return;
   const { labels, values } = getTrendData();
 
   if (trendChart) trendChart.destroy();
@@ -262,37 +306,62 @@ function renderExpenses() {
     return;
   }
 
-  expenseList.innerHTML = `
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Description</th>
-            <th>Amount</th>
-            <th>Date</th>
-            <th>Category</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${visibleExpenses.map((exp) => `
-            <tr>
-              <td>${exp.description}</td>
-              <td>${formatCurrency(exp.amount)}</td>
-              <td>${exp.date}</td>
-              <td>${exp.category}</td>
-              <td>
-                <div class="actions">
-                  <button class="small-btn edit edit-expense" data-id="${exp.id}">Edit</button>
-                  <button class="small-btn delete delete-expense" data-id="${exp.id}">Delete</button>
-                </div>
-              </td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-  `;
+  expenseList.innerHTML = "";
+
+  const wrap = document.createElement("div");
+  wrap.className = "table-wrap";
+
+  const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  ["Description", "Amount", "Date", "Category", "Actions"].forEach((heading) => {
+    const th = document.createElement("th");
+    th.textContent = heading;
+    headRow.appendChild(th);
+  });
+  thead.appendChild(headRow);
+
+  const tbody = document.createElement("tbody");
+  visibleExpenses.forEach((exp) => {
+    const tr = document.createElement("tr");
+
+    const descTd = document.createElement("td");
+    descTd.textContent = exp.description;
+
+    const amountTd = document.createElement("td");
+    amountTd.textContent = formatCurrency(exp.amount);
+
+    const dateTd = document.createElement("td");
+    dateTd.textContent = exp.date;
+
+    const categoryTd = document.createElement("td");
+    categoryTd.textContent = exp.category;
+
+    const actionsTd = document.createElement("td");
+    const actionsDiv = document.createElement("div");
+    actionsDiv.className = "actions";
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "small-btn edit edit-expense";
+    editBtn.dataset.id = String(exp.id);
+    editBtn.textContent = "Edit";
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "small-btn delete delete-expense";
+    deleteBtn.dataset.id = String(exp.id);
+    deleteBtn.textContent = "Delete";
+
+    actionsDiv.append(editBtn, deleteBtn);
+    actionsTd.appendChild(actionsDiv);
+    tr.append(descTd, amountTd, dateTd, categoryTd, actionsTd);
+    tbody.appendChild(tr);
+  });
+
+  table.append(thead, tbody);
+  wrap.appendChild(table);
+  expenseList.appendChild(wrap);
 }
 
 function resetForm() {
@@ -300,7 +369,7 @@ function resetForm() {
   expenseIdInput.value = "";
   editingExpenseId = null;
   cancelEditBtn.style.display = "none";
-  dateInput.value = new Date().toISOString().slice(0, 10);
+  dateInput.value = getTodayInputValue();
   if (categories.length > 0) categorySelect.value = categories[0].name;
 }
 
@@ -381,6 +450,7 @@ document.getElementById("categoryList").addEventListener("click", (e) => {
   if (!target) return;
 
   const name = target.getAttribute("data-name");
+  if (!name || name === "Uncategorized") return;
 
   categories = categories.filter((cat) => cat.name !== name);
   expenses = expenses.map((exp) =>
