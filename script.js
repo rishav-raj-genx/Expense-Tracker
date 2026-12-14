@@ -220,6 +220,7 @@ function renderCategoryChart() {
     },
     options: {
       responsive: true,
+      maintainAspectRatio: false,
       plugins: { legend: { labels: { color: "#f5f7fb" } } }
     }
   });
@@ -269,6 +270,7 @@ function renderTrendChart() {
     },
     options: {
       responsive: true,
+      maintainAspectRatio: false,
       plugins: { legend: { labels: { color: "#f5f7fb" } } },
       scales: {
         x: { ticks: { color: "#d7e5f8" } },
